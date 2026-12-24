@@ -1,0 +1,4 @@
+# Project-level pnpm settings.
+# Always install from the public npm registry (the machine-wide default is a
+# private feed that needs credentials).
+registry: https://registry.npmjs.org/
