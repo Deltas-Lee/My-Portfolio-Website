@@ -66,7 +66,7 @@ Set the public origin in production so canonical URLs, Open Graph, the sitemap a
 NEXT_PUBLIC_SITE_URL=https://your-domain.example
 ```
 
-See `.env.example`. Without it the site falls back to `http://localhost:3000`.
+See `.env.example`. A bare host (`your-domain.example`) also works: `https://` is added, and any path or trailing slash is dropped. A value that is not a URL stops the build with a message naming the variable. Without it the site falls back to `http://localhost:3000`.
 
 ## Notes
 

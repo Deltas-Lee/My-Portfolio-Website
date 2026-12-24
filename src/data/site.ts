@@ -4,7 +4,23 @@
  * (GitHub profile README, LinkedIn). Edit this file to change it everywhere.
  */
 
-const rawUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+/**
+ * The public origin, from NEXT_PUBLIC_SITE_URL. A host typed without a scheme
+ * ("my-site.netlify.app", easy to do in a hosting dashboard) gets https://, and
+ * a trailing slash or path is dropped. A value that still is not a URL stops the
+ * build with a message that names the variable, instead of a bare "Invalid URL"
+ * from deep inside the metadata code.
+ */
+function readSiteOrigin(value: string | undefined): string {
+  const raw = value?.trim();
+  if (!raw) return "http://localhost:3000";
+  const withScheme = /^[a-z][a-z\d+.-]*:\/\//i.test(raw) ? raw : `https://${raw}`;
+  try {
+    return new URL(withScheme).origin;
+  } catch {
+    throw new Error(`NEXT_PUBLIC_SITE_URL is not a valid URL: "${raw}". Use something like https://your-domain.example`);
+  }
+}
 
 export const site = {
   name: "Mahlatse Deltas Lephalala",
@@ -28,7 +44,7 @@ export const site = {
   location: "Johannesburg, South Africa",
   timeZone: "Africa/Johannesburg",
   /** Public origin. Set NEXT_PUBLIC_SITE_URL in production; falls back to localhost. */
-  url: (rawUrl && rawUrl.length > 0 ? rawUrl : "http://localhost:3000").replace(/\/+$/, ""),
+  url: readSiteOrigin(process.env.NEXT_PUBLIC_SITE_URL),
   contact: {
     email: "deltaslep@gmail.com",
     linkedin: "https://www.linkedin.com/in/deltas-lee/",
