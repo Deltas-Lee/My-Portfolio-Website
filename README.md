@@ -71,6 +71,7 @@ See `.env.example`. A bare host (`your-domain.example`) also works: `https://` i
 ## Notes
 
 - Motion respects `prefers-reduced-motion`: the name stops reacting to the pointer, entrance animations and smooth scrolling are removed, and every element shows in its final state.
+- On Netlify, the edge inserts a newline and an HTML comment into `<head>` when it serves a browser. React 19 reads the stray newline as a hydration mismatch (error #418), drops the server HTML and loses `data-theme`. The pre-paint script in `theme-config.ts` removes whitespace-only text nodes from `<head>` before React hydrates, so the page hydrates normally. If the console shows #418 after a deploy, check that first.
 - The case-study visuals are illustrations, not screenshots, and are labelled as such. The enterprise entry intentionally shows no confidential detail.
 - The LexisNexis start date in `src/data/journey.ts` follows the owner's CV (March 2022). Change `period` there if a different date is intended.
 - `availability` in `src/data/site.ts` drives the "Open to new roles" pill in the hero. Delete it to remove the pill.
